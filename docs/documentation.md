@@ -60,6 +60,7 @@
     - [Search](search.md)
 - ## Security
     - [Authentication](authentication.md)
+    - [API Tokens](tokens.md)
     - [Authorization](authorization.md)
     - [Email Verification](verification.md)
     - [Encryption](encryption.md)

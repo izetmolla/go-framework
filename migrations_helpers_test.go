@@ -6,6 +6,7 @@ import (
 	"time"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/auth"
 	"go.laravel.com/cache"
 	"go.laravel.com/db"
 	"go.laravel.com/db/sqlite"
@@ -35,6 +36,7 @@ func TestFrameworkTableMigrationHelpers(t *testing.T) {
 			{Name: "0001_01_01_000001_create_cache_table", Run: cache.CreateTables},
 			{Name: "0001_01_01_000002_create_jobs_table", Run: queue.CreateTables},
 			{Name: "0001_01_01_000003_create_sessions_table", Run: session.CreateTable},
+			{Name: "0001_01_01_000006_create_refresh_tokens_table", Run: auth.CreateRefreshTokenTable},
 			{Name: "0001_01_01_000004_create_features_table", Run: feature.CreateTable},
 			{Name: "0001_01_01_000005_create_workflow_tables", Run: workflow.CreateTables},
 		},
@@ -74,6 +76,7 @@ func TestFrameworkTableMigrationHelpers(t *testing.T) {
 
 	// Sessions & queue tables exist and accept writes.
 	client.AssertDatabaseCount("sessions", 0)
+	client.AssertDatabaseCount("refresh_tokens", 0)
 	client.AssertDatabaseCount("jobs", 1)
 	client.AssertDatabaseCount("failed_jobs", 0)
 	client.AssertDatabaseCount("job_batches", 0)

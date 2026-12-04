@@ -105,6 +105,7 @@ var All = []db.Migration{
 | `feature.CreateTable` | The [feature flag store's](feature-flags.md#the-features-table) `features` table |
 | `queue.CreateTables` | The [queue's](queues.md#the-jobs-table) `jobs`, `failed_jobs`, `job_batches`, and `job_batch_jobs` tables |
 | `session.CreateTable` | The [session driver's](session.md#the-database-session-table) `sessions` table |
+| `auth.CreateRefreshTokenTable` | The [API token](tokens.md#the-refresh-token-table) `refresh_tokens` table |
 | `workflow.CreateTables` | The [workflow store's](workflows.md#the-workflow-tables) five `workflow_*` tables |
 
 If you'd like to customize one of these tables later (adding an index or a column, for instance), write a new forward migration after it has run.

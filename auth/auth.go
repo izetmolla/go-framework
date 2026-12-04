@@ -1,5 +1,5 @@
 // Package auth handles user authentication, route protection, authorization
-// policies, password resets, and email verification.
+// policies, password resets, email verification, and API access tokens.
 //
 // Append the [Session] middleware to the web middleware group after
 // StartSession to authenticate users with the session:
@@ -26,6 +26,10 @@
 // field holding the bcrypt hash, and a RememberToken field of type string or
 // *string. Email verification also reads Email and EmailVerifiedAt (or a
 // boolean EmailVerified field).
+//
+// API routes stay stateless. [IssueTokens] creates a JWT access token and a
+// refresh token, [Bearer] reads the access token for [Via], and
+// [RefreshTokens] rotates the refresh token. Session login is unchanged.
 package auth
 
 import (
